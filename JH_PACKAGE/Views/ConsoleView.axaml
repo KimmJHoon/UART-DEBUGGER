@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JH_PACKAGE.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="760"
+             x:Class="JH_PACKAGE.Views.ConsoleView"
+             x:DataType="vm:ConsoleViewModel">
+
+    <Grid RowDefinitions="Auto,*" Background="{StaticResource Canvas}">
+
+        <!-- Header: title + add button -->
+        <Grid Grid.Row="0" Margin="18,12,18,6" ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="displayLg" FontSize="24"
+                       VerticalAlignment="Center" Text="Console" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                        VerticalAlignment="Center">
+                <Button Classes="utility" Padding="14,6" FontSize="14"
+                        Content="IP 관리" Click="OnManageHostsClick"
+                        ToolTip.Tip="자주 쓰는 SSH 접속 저장/관리" />
+                <Button Classes="secondary" Padding="14,6" FontSize="14"
+                        Content="{Binding AddLabel}" IsEnabled="{Binding CanAdd}"
+                        Command="{Binding AddPanelCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Panels (1~4), 1개면 1열, 그 이상 2열. 창 높이를 채움(각 로그는 내부 스크롤) -->
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding Panels}" Margin="12,0,12,12">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="{Binding Columns}" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+    </Grid>
+
+</UserControl>

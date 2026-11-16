@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+dist/
+
+# Claude Code local settings
+.claude/settings.local.json

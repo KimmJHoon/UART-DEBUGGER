@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JH_PACKAGE.ViewModels"
+             xmlns:models="using:JH_PACKAGE.Models"
+             xmlns:svc="using:JH_PACKAGE.Services"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="520"
+             x:Class="JH_PACKAGE.Views.ConsolePanelView"
+             x:DataType="vm:ConsolePanelViewModel">
+
+    <Border Classes="card" Margin="6">
+        <Grid RowDefinitions="Auto,Auto,*" Margin="14">
+
+            <!-- Header: title/status + toggle + save/clear/close -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Classes="tagline" Text="{Binding Title}" />
+                    <TextBlock Classes="caption" Text="{Binding Status}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Center">
+                    <ToggleSwitch IsChecked="{Binding IsSsh}" OffContent="Serial" OnContent="SSH"
+                                  IsEnabled="{Binding CanChangeMode}" />
+                    <Button Classes="utility" Content="저장" Click="OnSaveClick" />
+                    <Button Classes="utility" Content="지우기" Command="{Binding ClearCommand}" />
+                    <Button Classes="utility" Content="✕"
+                            Command="{Binding $parent[ItemsControl].((vm:ConsoleViewModel)DataContext).RemovePanelCommand}"
+                            CommandParameter="{Binding}" ToolTip.Tip="콘솔 닫기" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Connection row: Serial(COM+baud) / SSH(IP+port) -->
+            <Grid Grid.Row="1" Margin="0,10,0,8" ColumnDefinitions="*,Auto,Auto,Auto">
+                <ComboBox Grid.Column="0" Classes="pill" ItemsSource="{Binding Ports}"
+                          SelectedItem="{Binding SelectedPort}" PlaceholderText="COM 포트"
+                          HorizontalAlignment="Stretch" Margin="0,0,8,0"
+                          IsVisible="{Binding IsSerial}" />
+                <TextBox Grid.Column="0" Classes="pill" Text="{Binding Host}"
+                         Watermark="IP 또는 user@IP" Margin="0,0,8,0"
+                         IsVisible="{Binding IsSsh}" />
+
+                <ComboBox Grid.Column="1" Classes="pill" Width="110" ItemsSource="{Binding BaudRates}"
+                          SelectedItem="{Binding SelectedBaud}" Margin="0,0,8,0"
+                          IsVisible="{Binding IsSerial}" />
+                <TextBox Grid.Column="1" Classes="pill" Width="110" Text="{Binding SshPort}"
+                         Watermark="포트" Margin="0,0,8,0"
+                         IsVisible="{Binding IsSsh}" />
+
+                <Button Grid.Column="2" Classes="utility" Content="↻"
+                        Command="{Binding RefreshPortsCommand}" Margin="0,0,8,0"
+                        IsVisible="{Binding IsSerial}" ToolTip.Tip="포트 새로고침" />
+
+                <Button Grid.Column="3" Classes="primary" Content="{Binding ConnectLabel}"
+                        Padding="18,8" FontSize="14"
+                        Command="{Binding ToggleConnectCommand}" />
+            </Grid>
+
+            <!-- 로그 = 터미널 (여기서 직접 입력) -->
+            <Border Grid.Row="2" Background="{StaticResource Canvas}"
+                    BorderBrush="{StaticResource Hairline}" BorderThickness="1"
+                    CornerRadius="8" Padding="12,8">
+                <Grid>
+                    <!-- 로그는 줄 단위 가상화 리스트. 보이는 줄만 그려서 로그가 쌓여도
+                         프레임이 무거워지지 않는다(예전엔 전체를 한 덩어리로 매 프레임 다시
+                         레이아웃해 뚝뚝 끊겼다). 가로 스크롤은 꺼야 폭에 맞춰 줄바꿈된다. -->
+                    <ListBox x:Name="LogList" Focusable="True"
+                             ItemsSource="{Binding Lines}"
+                             Background="Transparent" BorderThickness="0"
+                             Padding="0" SelectionMode="Multiple"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0" />
+                                <Setter Property="MinHeight" Value="0" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="svc:TerminalLine">
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap"
+                                           FontFamily="Consolas, monospace" FontSize="12.5"
+                                           Foreground="{StaticResource Ink}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- 로그가 아직 비어있는 SSH 패널: 저장된 접속 목록을 대신 표시 -->
+                    <ScrollViewer IsVisible="{Binding ShowHostPicker}"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="10">
+                            <TextBlock Classes="caption" Text="저장된 SSH 접속 — 누르면 주소가 채워집니다" />
+
+                            <ItemsControl ItemsSource="{Binding SavedHosts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:SshHost">
+                                        <Button Classes="hostitem" Margin="0,0,0,6"
+                                                Click="OnSavedHostClick">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Classes="body" FontWeight="SemiBold"
+                                                           Text="{Binding Display}" />
+                                                <TextBlock Classes="caption" Text="{Binding Endpoint}" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Classes="caption" TextWrapping="Wrap"
+                                       IsVisible="{Binding !HasSavedHosts}"
+                                       Text="저장된 접속이 없습니다. 오른쪽 위 [IP 관리]에서 추가하세요." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Border>
+
+</UserControl>

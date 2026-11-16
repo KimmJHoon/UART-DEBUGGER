@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="JH_PACKAGE.Views.DetailWindow"
+        Width="820" Height="620"
+        Icon="/Assets/Huvitz.ico"
+        Background="{StaticResource Canvas}"
+        Title="플래시 이미지 상세">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBlack}" Height="44">
+            <TextBlock Classes="navlink" FontWeight="SemiBold" Margin="24,0"
+                       VerticalAlignment="Center" Text="플래시 이미지 상세 (LEDM)" />
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource CanvasParchment}" Padding="24,14">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" x:Name="SizeText" Classes="caption"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="primary" Content="닫기" Click="OnCloseClick" />
+            </Grid>
+        </Border>
+
+        <Border Padding="24,16">
+            <ScrollViewer>
+                <SelectableTextBlock x:Name="HexText" FontFamily="Consolas, monospace"
+                                     FontSize="12.5" Foreground="{StaticResource Ink}" />
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+
+</Window>

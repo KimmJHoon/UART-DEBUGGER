@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         Apple design-analysis tokens (light-dominant system)
+         Photography-first, single Action Blue accent, SF Pro type.
+         ============================================================ -->
+
+    <!-- Brand & Accent -->
+    <Color x:Key="PrimaryColor">#0066cc</Color>
+    <Color x:Key="PrimaryFocusColor">#0071e3</Color>
+    <Color x:Key="PrimaryOnDarkColor">#2997ff</Color>
+
+    <!-- Surface -->
+    <Color x:Key="CanvasColor">#ffffff</Color>
+    <Color x:Key="CanvasParchmentColor">#f5f5f7</Color>
+    <Color x:Key="SurfacePearlColor">#fafafc</Color>
+    <Color x:Key="SurfaceTile1Color">#272729</Color>
+    <Color x:Key="SurfaceTile2Color">#2a2a2c</Color>
+    <Color x:Key="SurfaceTile3Color">#252527</Color>
+    <Color x:Key="SurfaceBlackColor">#000000</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkColor">#1d1d1f</Color>
+    <Color x:Key="BodyOnDarkColor">#ffffff</Color>
+    <Color x:Key="BodyMutedColor">#cccccc</Color>
+    <Color x:Key="InkMuted80Color">#333333</Color>
+    <Color x:Key="InkMuted48Color">#7a7a7a</Color>
+
+    <!-- Hairlines -->
+    <Color x:Key="DividerSoftColor">#f0f0f0</Color>
+    <Color x:Key="HairlineColor">#e0e0e0</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="Primary" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="PrimaryFocus" Color="{StaticResource PrimaryFocusColor}" />
+    <SolidColorBrush x:Key="PrimaryOnDark" Color="{StaticResource PrimaryOnDarkColor}" />
+    <SolidColorBrush x:Key="Canvas" Color="{StaticResource CanvasColor}" />
+    <SolidColorBrush x:Key="CanvasParchment" Color="{StaticResource CanvasParchmentColor}" />
+    <SolidColorBrush x:Key="SurfacePearl" Color="{StaticResource SurfacePearlColor}" />
+    <SolidColorBrush x:Key="SurfaceTile1" Color="{StaticResource SurfaceTile1Color}" />
+    <SolidColorBrush x:Key="SurfaceTile2" Color="{StaticResource SurfaceTile2Color}" />
+    <SolidColorBrush x:Key="SurfaceTile3" Color="{StaticResource SurfaceTile3Color}" />
+    <SolidColorBrush x:Key="SurfaceBlack" Color="{StaticResource SurfaceBlackColor}" />
+    <SolidColorBrush x:Key="Ink" Color="{StaticResource InkColor}" />
+    <SolidColorBrush x:Key="BodyOnDark" Color="{StaticResource BodyOnDarkColor}" />
+    <SolidColorBrush x:Key="BodyMuted" Color="{StaticResource BodyMutedColor}" />
+    <SolidColorBrush x:Key="InkMuted80" Color="{StaticResource InkMuted80Color}" />
+    <SolidColorBrush x:Key="InkMuted48" Color="{StaticResource InkMuted48Color}" />
+    <SolidColorBrush x:Key="DividerSoft" Color="{StaticResource DividerSoftColor}" />
+    <SolidColorBrush x:Key="Hairline" Color="{StaticResource HairlineColor}" />
+
+    <!-- Font families: SF Pro on Apple platforms, Inter elsewhere -->
+    <FontFamily x:Key="DisplayFont">SF Pro Display, Inter, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="TextFont">SF Pro Text, Inter, Segoe UI, sans-serif</FontFamily>
+
+    <!-- Radii -->
+    <CornerRadius x:Key="RadiusSm">8</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">11</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">18</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">9999</CornerRadius>
+
+    <!-- The single system product-shadow — reserved for imagery / feature tiles -->
+    <BoxShadows x:Key="ProductShadow">3 5 30 0 #38000000</BoxShadows>
+
+</ResourceDictionary>

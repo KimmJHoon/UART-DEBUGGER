@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:JH_PACKAGE.ViewModels"
+        xmlns:conv="using:JH_PACKAGE.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="JH_PACKAGE.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/Huvitz.ico"
+        Width="1200" Height="800" MinWidth="900" MinHeight="600"
+        Background="{StaticResource Canvas}"
+        Title="JH Package">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel>
+        <!-- Global nav (true black, ultra-thin) -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBlack}" Height="44">
+            <Grid Margin="24,0" ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Grid.Column="0" Classes="navlink" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Text="JH Package" />
+                <TextBlock Grid.Column="2" Classes="navlink" VerticalAlignment="Center"
+                           Foreground="{StaticResource BodyMuted}" Text="HDE-1000" />
+            </Grid>
+        </Border>
+
+        <!-- Sub-nav tab strip (parchment) -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource CanvasParchment}" Height="52">
+            <StackPanel Orientation="Horizontal" Margin="80,0" Spacing="28"
+                        VerticalAlignment="Center">
+                <Button Classes="tab" Content="Console"
+                        Classes.active="{Binding SelectedIndex, Converter={x:Static conv:IndexActiveConverter.Instance}, ConverterParameter=0}"
+                        Command="{Binding SelectCommand}" CommandParameter="0" />
+                <Button Classes="tab" Content="Excel → LED NC"
+                        Classes.active="{Binding SelectedIndex, Converter={x:Static conv:IndexActiveConverter.Instance}, ConverterParameter=1}"
+                        Command="{Binding SelectCommand}" CommandParameter="1" />
+                <Button Classes="tab" Content="LED Packager"
+                        Classes.active="{Binding SelectedIndex, Converter={x:Static conv:IndexActiveConverter.Instance}, ConverterParameter=2}"
+                        Command="{Binding SelectCommand}" CommandParameter="2" />
+            </StackPanel>
+        </Border>
+
+        <!-- Active tab content (resolved by ViewLocator) -->
+        <ContentControl Content="{Binding Current}" />
+     </DockPanel>
+
+</Window>

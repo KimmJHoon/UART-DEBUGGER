@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JH_PACKAGE.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="JH_PACKAGE.Views.ExcelLedView"
+             x:DataType="vm:ExcelLedViewModel">
+
+    <ScrollViewer Background="{StaticResource Canvas}">
+        <StackPanel Margin="40,32" Spacing="24" HorizontalAlignment="Center" MaxWidth="640">
+
+            <!-- Header -->
+            <StackPanel Spacing="6" HorizontalAlignment="Center">
+                <TextBlock Classes="displayLg" HorizontalAlignment="Center" Text="Excel → LED NC" />
+                <TextBlock Classes="body" HorizontalAlignment="Center" TextAlignment="Center"
+                           Foreground="{StaticResource InkMuted48}"
+                           Text="색상표 Excel에서 시트를 골라 LED NC 파일로 변환합니다." />
+            </StackPanel>
+
+            <!-- Card -->
+            <Border Classes="card" Padding="32">
+                <StackPanel Spacing="24">
+
+                    <!-- Step 1: pick xlsx -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="caption" Foreground="{StaticResource InkMuted80}"
+                                   Text="1. Excel 파일" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Border Grid.Column="0" Background="{StaticResource CanvasParchment}"
+                                    CornerRadius="8" Padding="16,10" Margin="0,0,12,0">
+                                <TextBlock Classes="body" VerticalAlignment="Center"
+                                           Text="{Binding FileNameOnly, FallbackValue='(선택된 파일 없음)', TargetNullValue='(선택된 파일 없음)'}" />
+                            </Border>
+                            <Button Grid.Column="1" Classes="primary" Content="Excel 선택"
+                                    Click="OnBrowseClick" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Step 2: pick sheet (dropdown) -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="caption" Foreground="{StaticResource InkMuted80}"
+                                   Text="2. 시트 선택" />
+                        <ComboBox Classes="pill" HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding SheetNames}"
+                                  SelectedItem="{Binding SelectedSheet}"
+                                  PlaceholderText="변환할 시트를 고르세요" />
+                    </StackPanel>
+
+                    <!-- Step 3: convert & save -->
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="caption" Foreground="{StaticResource InkMuted80}"
+                                   Text="3. 변환" />
+                        <Button Classes="primary" Content="변환 후 저장 위치 지정"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding CanConvert}"
+                                Click="OnConvertClick" />
+                    </StackPanel>
+
+                    <!-- Status -->
+                    <Border Background="{StaticResource CanvasParchment}" CornerRadius="8" Padding="16,12">
+                        <TextBlock Classes="caption" Foreground="{StaticResource InkMuted80}"
+                                   TextWrapping="Wrap" Text="{Binding Status}" />
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

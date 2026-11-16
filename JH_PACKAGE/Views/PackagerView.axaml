@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JH_PACKAGE.ViewModels"
+             xmlns:models="using:JH_PACKAGE.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="JH_PACKAGE.Views.PackagerView"
+             x:DataType="vm:PackagerViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.err">
+            <Setter Property="Foreground" Value="#c0392b" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Background="{StaticResource Canvas}">
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="40,32,40,16" Spacing="6" HorizontalAlignment="Center" MaxWidth="820">
+            <TextBlock Classes="displayLg" Text="LED Packager" />
+            <TextBlock Classes="body" Foreground="{StaticResource InkMuted48}"
+                       Text="LED NC 시나리오를 압축해 하나의 플래시 이미지(.bin)로 묶습니다. 최대 20개." />
+        </StackPanel>
+
+        <!-- Slot list -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="40,0" Spacing="12" HorizontalAlignment="Center" MaxWidth="820">
+                <ItemsControl ItemsSource="{Binding Slots}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:PackagerSlot">
+                            <Border Classes="card" Padding="16,12" Margin="0,0,0,4">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                    <TextBlock Grid.Column="0" Classes="body" FontWeight="SemiBold"
+                                               VerticalAlignment="Center" Width="44"
+                                               Text="{Binding NumberLabel}" />
+                                    <TextBlock Grid.Column="1" Classes="body" VerticalAlignment="Center"
+                                               Classes.err="{Binding IsError}"
+                                               TextTrimming="CharacterEllipsis"
+                                               Text="{Binding FileDisplay}" />
+                                    <Button Grid.Column="2" Classes="utility" Content="..."
+                                            Margin="12,0,8,0" Click="OnBrowseClick"
+                                            ToolTip.Tip="LED NC 파일 선택" />
+                                    <Button Grid.Column="3" Classes="utility" Content="✕"
+                                            Command="{Binding $parent[ItemsControl].((vm:PackagerViewModel)DataContext).RemoveSlotCommand}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="슬롯 삭제" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Classes="secondary" HorizontalAlignment="Left" Padding="18,9" FontSize="15"
+                        Content="{Binding AddLabel}" IsEnabled="{Binding CanAdd}"
+                        Command="{Binding AddSlotCommand}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer bar: total + actions -->
+        <Border Grid.Row="2" Background="{StaticResource CanvasParchment}" Padding="40,16">
+            <Grid ColumnDefinitions="*,Auto,Auto" MaxWidth="820" HorizontalAlignment="Center" Width="820">
+                <TextBlock Grid.Column="0" Classes="body" VerticalAlignment="Center"
+                           Classes.err="{Binding IsOverLimit}"
+                           Text="{Binding TotalSizeText}" />
+                <Button Grid.Column="1" Classes="secondary" Content="상세보기" Margin="0,0,12,0"
+                        Click="OnDetailClick" />
+                <Button Grid.Column="2" Classes="primary" Content="추출 (.bin)"
+                        Click="OnExportClick" />
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</UserControl>

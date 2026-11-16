@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:JH_PACKAGE.Models"
+        x:Class="JH_PACKAGE.Views.SshHostWindow"
+        Width="760" Height="560" MinWidth="620" MinHeight="360"
+        Icon="/Assets/Huvitz.ico"
+        Background="{StaticResource Canvas}"
+        WindowStartupLocation="CenterOwner"
+        Title="SSH 접속 관리">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBlack}" Height="44">
+            <TextBlock Classes="navlink" FontWeight="SemiBold" Margin="24,0"
+                       VerticalAlignment="Center" Text="SSH 접속 관리" />
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource CanvasParchment}" Padding="24,14">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0" Classes="secondary" Padding="16,8"
+                        Content="+ 접속 추가" Click="OnAddClick" />
+                <Button Grid.Column="2" Classes="primary" Padding="22,8"
+                        Content="닫기" Click="OnCloseClick" />
+            </Grid>
+        </Border>
+
+        <Border Padding="24,16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,12">
+                    <TextBlock Classes="caption" TextWrapping="Wrap"
+                               Text="여기 저장한 접속은 콘솔의 빈 로그창에 목록으로 뜹니다. 눌러서 주소를 채운 뒤 [연결]을 누르세요." />
+                    <Grid ColumnDefinitions="200,*,90,62" Margin="0,6,0,0">
+                        <TextBlock Grid.Column="0" Classes="caption" Text="별칭" />
+                        <TextBlock Grid.Column="1" Classes="caption" Margin="8,0"
+                                   Text="주소 (user@IP 또는 IP)" />
+                        <TextBlock Grid.Column="2" Classes="caption" Text="포트" />
+                    </Grid>
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Top" Classes="caption" TextWrapping="Wrap"
+                           x:Name="EmptyHint" Margin="0,8,0,0"
+                           Text="아직 저장된 접속이 없습니다. 아래 [+ 접속 추가]를 누르세요." />
+
+                <ScrollViewer>
+                    <ItemsControl x:Name="HostList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:SshHost">
+                                <Grid ColumnDefinitions="200,*,90,62" Margin="0,0,0,8">
+                                    <TextBox Grid.Column="0" Classes="pill" Text="{Binding Label}"
+                                             Watermark="장비 이름" />
+                                    <TextBox Grid.Column="1" Classes="pill" Text="{Binding Host}"
+                                             Margin="8,0" Watermark="edger@172.20.2.33" />
+                                    <TextBox Grid.Column="2" Classes="pill" Text="{Binding Port}" />
+                                    <Button Grid.Column="3" Classes="utility" Content="✕"
+                                            Margin="8,0,0,0" VerticalAlignment="Center"
+                                            Click="OnRemoveClick" ToolTip.Tip="삭제" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+
+</Window>
