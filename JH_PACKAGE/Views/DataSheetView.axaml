@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JH_PACKAGE.ViewModels"
+             xmlns:m="using:JH_PACKAGE.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="JH_PACKAGE.Views.DataSheetView"
+             x:DataType="vm:DataSheetViewModel"
+             DragDrop.AllowDrop="True"
+             Background="{StaticResource Canvas}">
+
+    <DockPanel Margin="40,24">
+
+        <!-- Status -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource CanvasParchment}"
+                CornerRadius="8" Padding="16,12" Margin="0,16,0,0">
+            <TextBlock Classes="caption" Foreground="{StaticResource InkMuted80}"
+                       TextWrapping="Wrap" Text="{Binding Status}" />
+        </Border>
+
+        <Panel>
+
+            <!-- Idle: pick or drop a PDF -->
+            <StackPanel IsVisible="{Binding IsIdle}" Spacing="24"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="640">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <TextBlock Classes="displayLg" HorizontalAlignment="Center" Text="DATA Sheet" />
+                    <TextBlock Classes="body" HorizontalAlignment="Center" TextAlignment="Center"
+                               Foreground="{StaticResource InkMuted48}"
+                               Text="부품 데이터시트 PDF를 넣으면 표로 정리해 보여줍니다." />
+                </StackPanel>
+                <Border Classes="card" Padding="48,40">
+                    <StackPanel Spacing="16" HorizontalAlignment="Center">
+                        <TextBlock Classes="body" HorizontalAlignment="Center"
+                                   Foreground="{StaticResource InkMuted80}"
+                                   Text="PDF를 여기에 끌어다 놓거나" />
+                        <Button Classes="primary" Content="PDF 선택" HorizontalAlignment="Center"
+                                Click="OnBrowseClick" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Busy -->
+            <StackPanel IsVisible="{Binding IsBusy}" Spacing="20"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressBar IsIndeterminate="True" Width="320" />
+                <TextBlock Classes="body" HorizontalAlignment="Center"
+                           Foreground="{StaticResource InkMuted48}"
+                           Text="쪽수가 많으면 몇 분 걸릴 수 있습니다." />
+                <Button Classes="secondary" Content="취소" HorizontalAlignment="Center"
+                        Command="{Binding CancelCommand}" />
+            </StackPanel>
+
+            <!-- Preview -->
+            <DockPanel IsVisible="{Binding HasResult}">
+
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                    <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,24,0">
+                        <TextBlock Classes="displayLg" Text="{Binding PartName}" />
+                        <TextBlock Classes="body" TextWrapping="Wrap"
+                                   Foreground="{StaticResource InkMuted48}"
+                                   Text="{Binding Summary}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12"
+                                VerticalAlignment="Top">
+                        <Button Classes="secondary" Content="지우기"
+                                Command="{Binding DiscardCommand}" />
+                        <Button Classes="primary" Content="Excel로 저장" Click="OnSaveClick" />
+                    </StackPanel>
+                </Grid>
+
+                <ListBox DockPanel.Dock="Top" Margin="0,0,0,12" Background="Transparent"
+                         ItemsSource="{Binding Sheets}"
+                         SelectedItem="{Binding SelectedSheet}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="m:DataSheetTable">
+                            <TextBlock Classes="caption" Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border BorderBrush="{StaticResource Hairline}" BorderThickness="1"
+                        CornerRadius="8" ClipToBounds="True">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Grid x:Name="TableHost" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                    </ScrollViewer>
+                </Border>
+
+            </DockPanel>
+
+        </Panel>
+    </DockPanel>
+
+</UserControl>

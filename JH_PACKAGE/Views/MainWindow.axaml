@@ -40,6 +40,9 @@
                 <Button Classes="tab" Content="LED Packager"
                         Classes.active="{Binding SelectedIndex, Converter={x:Static conv:IndexActiveConverter.Instance}, ConverterParameter=2}"
                         Command="{Binding SelectCommand}" CommandParameter="2" />
+                <Button Classes="tab" Content="DATA Sheet"
+                        Classes.active="{Binding SelectedIndex, Converter={x:Static conv:IndexActiveConverter.Instance}, ConverterParameter=3}"
+                        Command="{Binding SelectCommand}" CommandParameter="3" />
             </StackPanel>
         </Border>
 
